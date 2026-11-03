@@ -1,5 +1,7 @@
 # Rijul Raj — Developer Portfolio
 
+[![CI](https://github.com/rijulraj486-tech/personal_portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/rijulraj486-tech/personal_portfolio/actions/workflows/ci.yml)
+
 A responsive personal portfolio showcasing my software development work, technical skills, research interests, and experience.
 
 **Live website:** https://personal-portfolio-three-lime-59.vercel.app/  
@@ -96,6 +98,7 @@ The site is deployed on Vercel. For your own deployment:
 
 ## Engineering notes
 
+- Automated GitHub Actions checks run ESLint and a production build on pushes and pull requests targeting `main`.
 - Keep changes focused and use descriptive commit messages.
 - Run `npm run lint` and `npm run build` before submitting significant changes.
 - Do not commit generated build output, local environment files, or secrets.
