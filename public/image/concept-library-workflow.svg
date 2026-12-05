@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" fill="none">
+  <rect width="1200" height="430" fill="#29231F"/>
+  <path d="M48 54H1152" stroke="#73645A"/>
+  <text x="48" y="34" fill="#E9A18A" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">UNIVERSITY LIBRARY · SYSTEM MAP</text>
+  <text x="48" y="100" fill="#FFF7F0" font-family="Arial,sans-serif" font-size="29" font-weight="700">A shared platform for three library workflows</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="48" y="136" width="290" height="58" rx="4" fill="#3C332D" stroke="#8E7768"/>
+    <text x="66" y="157" fill="#E4A08A" font-size="11" letter-spacing="1.5">01 · PUBLIC</text><text x="66" y="180" fill="#FFF7F0" font-size="18">Search &amp; membership</text>
+    <rect x="48" y="209" width="290" height="58" rx="4" fill="#3C332D" stroke="#8E7768"/>
+    <text x="66" y="230" fill="#E4A08A" font-size="11" letter-spacing="1.5">02 · STAFF</text><text x="66" y="253" fill="#FFF7F0" font-size="18">Circulation workflows</text>
+    <rect x="48" y="282" width="290" height="58" rx="4" fill="#3C332D" stroke="#8E7768"/>
+    <text x="66" y="303" fill="#E4A08A" font-size="11" letter-spacing="1.5">03 · ADMIN</text><text x="66" y="326" fill="#FFF7F0" font-size="18">Records &amp; access</text>
+    <path d="M338 165H374M338 238H374M338 311H374M374 165V311M374 238H420" stroke="#E28A6E" stroke-width="2"/>
+    <path d="m410 232 10 6-10 6" stroke="#E28A6E" stroke-width="2"/>
+    <rect x="422" y="183" width="280" height="110" rx="4" fill="#4B3930" stroke="#E28A6E" stroke-width="2"/>
+    <text x="446" y="214" fill="#E9A18A" font-size="12" letter-spacing="1.5">APPLICATION LAYER</text><text x="446" y="250" fill="#FFF7F0" font-size="26" font-weight="700">PHP · PDO</text><text x="446" y="273" fill="#D5C8BE" font-size="15">Sessions · role-based access</text>
+    <path d="M702 238H748M748 171V304M748 171H786M748 304H786" stroke="#E28A6E" stroke-width="2"/>
+    <path d="m778 165 8 6-8 6m0 121 8 6-8 6" stroke="#E28A6E" stroke-width="2"/>
+    <rect x="790" y="138" width="362" height="66" rx="4" fill="#3C332D" stroke="#8E7768"/>
+    <text x="812" y="162" fill="#E9A18A" font-size="12" letter-spacing="1.5">DATA</text><text x="812" y="187" fill="#FFF7F0" font-size="19">MySQL · 25 tables</text>
+    <rect x="790" y="271" width="362" height="66" rx="4" fill="#3C332D" stroke="#8E7768"/>
+    <text x="812" y="295" fill="#E9A18A" font-size="12" letter-spacing="1.5">INTEGRATIONS</text><text x="812" y="320" fill="#FFF7F0" font-size="19">Koha CSV · SMTP</text>
+    <text x="48" y="394" fill="#B5A79D" font-size="13">Conceptual system diagram · not a product screenshot</text>
+  </g>
+</svg>

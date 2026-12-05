@@ -5,4 +5,5 @@ export type Experience = {
   role: string;
   period: string;
   responsibilities: readonly string[];
+  projectLinks?: readonly { label: string; href: string }[];
 };

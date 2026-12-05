@@ -1,7 +1,11 @@
-export type SkillGroup = { title: string; skills: readonly string[] };
+export type SkillGroup = { title: string; skills: readonly string[]; description: string; projects?: readonly string[] };
 export const skillGroups: readonly SkillGroup[] = [
-  { title: "AI / ML", skills: ["Python", "PyTorch", "TensorFlow", "scikit-learn", "OpenCV", "Computer Vision", "NLP", "Mamba / State Space Models"] },
-  { title: "Web systems", skills: ["React", "Next.js", "TypeScript", "JavaScript", "Redux Toolkit", "TanStack Query", "Responsive Design", "WordPress"] },
-  { title: "Data & backend", skills: ["FastAPI", "REST APIs", "MySQL", "SQL", "Relational Databases", "Service-Layer Design"] },
-  { title: "Tools", skills: ["Git", "GitHub", "Linux", "Jupyter", "VS Code", "PHP", "Java"] },
+  { title: "Programming Languages", description: "Languages used across research prototypes and software applications.", skills: ["Python", "JavaScript", "TypeScript", "PHP", "Java", "SQL"] },
+  { title: "Artificial Intelligence & Machine Learning", description: "Applied model development, experimentation, and data workflows.", skills: ["PyTorch", "TensorFlow", "scikit-learn", "NumPy", "Pandas", "CNN", "RNN/LSTM", "Mamba", "State-Space Models"], projects: ["cmsf-net", "mamba-radar-tracking", "nyaya-mitra"] },
+  { title: "Computer Vision, NLP & Research", description: "Research methods and applied perception and language tools.", skills: ["OpenCV", "NLP", "OCR", "Sensor Fusion", "Radar Tracking", "Kalman Filtering", "EKF", "KalmanNet"], projects: ["cmsf-net", "mamba-radar-tracking", "nyaya-mitra"] },
+  { title: "Frontend Development", description: "Responsive interfaces and client-side application state.", skills: ["React.js", "Next.js", "Redux Toolkit", "TanStack Query", "HTML5", "CSS3", "Responsive Design"], projects: ["developer-portfolio", "nyaya-mitra", "university-library"] },
+  { title: "Backend & Databases", description: "API design, relational data, and web application foundations.", skills: ["FastAPI", "REST APIs", "PHP", "PDO", "MySQL", "Relational Databases", "WordPress", "Custom Post Types", "Session Management", "Role-Based Access Control"], projects: ["university-library", "nyaya-mitra", "academic-wordpress-website"] },
+  { title: "Generative & Agentic AI", description: "Credential-backed foundational skills and application concepts.", skills: ["Microsoft Foundry", "Generative AI", "AI Agents", "LLM Application Concepts"] },
+  { title: "Development Tools", description: "Tools used for development, collaboration, and deployment.", skills: ["Git", "GitHub", "Linux", "Jupyter", "VS Code", "Vercel"] },
+  { title: "Software Engineering & Design", description: "Practical engineering, integration, and interface design.", skills: ["API Integration", "Service-Layer Design", "Modular Development", "Secure Coding Practices", "UI/UX Design", "Responsive Design", "SEO Fundamentals"], projects: ["university-library", "developer-portfolio", "academic-wordpress-website"] },
 ];

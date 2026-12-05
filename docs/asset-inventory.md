@@ -1,0 +1,52 @@
+# Portfolio image and reference asset inventory
+
+Audited 4 December 2026. Private source material remains in the git-ignored `private-reference/` directory. Public deployment assets are under `public/image/`.
+
+| Asset | Dimensions | Content / association | Purpose and current use | Public suitability |
+| --- | ---: | --- | --- | --- |
+| `public/image/portfolio-hero-cee1c1899c8b.webp` | 1672 × 941 | Supplied portfolio hero portrait and orange composition | Existing homepage hero; kept unchanged | Approved existing public hero |
+| `public/image/profile-portrait.jpg` | 413 × 413 | Formal portrait, copied from `private-reference/unused-public-assets/profile_dp.jpg` | About preview | Suitable secondary portrait; distinct from hero |
+| `public/image/ijul-portrait.jpeg` | 354 × 472 | Existing close portrait on blue background | Existing hero contact/avatar treatment | Already public; retained |
+| `public/image/cmsf-net-trajectory-f4a9a8439f64.webp` | 1294 × 1298 source | Ground truth, GPS, KalmanNet, and CMSF-Net trajectory visualization | Homepage CMSF-Net feature and case study lead figure | Relevant research output; retained |
+| `public/image/cmsf-net-architecture-5fc9eb3196a3.webp` | 1050 × 964 source | CMSF-Net modality encoders, fusion, Mamba and state head | CMSF-Net architecture section | Relevant research figure; retained |
+| `public/image/research/cmsf-net-results.png` | 1218 × 900 | NCLT test RMSE comparison table across TBPTT settings | CMSF-Net case study results gallery | Supports the rounded 5.48 m headline; published with configuration caption |
+| `public/image/research/mamba-radar-architecture.png` | 636 × 964 | Causal residual Mamba radar tracker diagram | Radar case study architecture and currently intended feature visual | Supported by draft; suitable |
+| `public/image/research/mamba-radar-single-target-mse.png` | 806 × 696 | Per-step six-state test MSE for Mamba, KalmanNet and corrected EKF | Radar homepage feature and case study results gallery | Supported by draft; explicitly single-target |
+| `public/image/research/mamba-radar-acceleration-diagnostics.png` | 806 × 696 | Coarse/corrected acceleration RMSE and validation error over time | Radar case study limitations section | Supported by draft; caption identifies validation-only data |
+| `public/image/concept-library-workflow.svg` | 1200 × 430 | Public, staff, admin, PHP/PDO, MySQL, Koha CSV and SMTP flow | Library homepage feature and case study cover | Conceptual system map, labeled as not a product screenshot |
+| `public/image/concept-nyaya-workflow.svg` | 1200 × 430 | Document extraction/OCR, language handling, TF-IDF, LinearSVC, API/UI | Nyaya-Mitra homepage feature and case study cover | Conceptual system map, labeled as not a product screenshot |
+| `public/image/concept-academic-site.svg` | 1200 × 740 | WordPress content types and BibTeX tools to academic site | Academic Research Website project card and case study | Conceptual system map, labeled as not a product screenshot |
+| `public/image/concept-portfolio-system.svg` | 1200 × 740 | Next.js typed UI, routes, GitHub and contact API | Personal Portfolio project card and case study | Conceptual architecture map, labeled as not a product screenshot |
+| `public/image/concept-voicecalc.svg` | 1200 × 740 | Voice input, speech recognition, NLP parsing, result | VoiceCalc project card and case study | Conceptual interaction flow, labeled as not a product screenshot |
+| `public/image/concept-class-monitoring.svg` | 1200 × 740 | Frame-level face detection and potential event review | Smart Online Class Monitoring project card and case study | Conceptual prototype workflow; explicitly avoids attention/emotion/learning claims |
+| `public/image/concept-paddy-detection.svg` | 1200 × 740 | Paddy leaf image, classification and recommendation workflow | Paddy Disease Detection project card and case study | Conceptual system workflow, labeled as not a product screenshot |
+| `private-reference/projects/CMSF-Net/Architecture_Diagram.png` | 1050 × 964 | CMSF-Net architecture source | Source for existing optimized public architecture image | Suitable; public WebP is used instead |
+| `private-reference/projects/CMSF-Net/Mamba_block.png` | 1050 × 964 | CMSF-Net Mamba block / architecture material | Audited; not separately used because the architecture figure provides the relevant overview | Suitable research material, but duplicative at portfolio scale |
+| `private-reference/projects/CMSF-Net/Trajectory_output.png` | 1294 × 1298 | CMSF-Net NCLT trajectory comparison | Source for existing optimized public trajectory image | Suitable; public WebP is used instead |
+| `private-reference/projects/CMSF-Net/Results.png` | 1218 × 900 | CMSF-Net RMSE result table | Copied losslessly to `public/image/research/cmsf-net-results.png` | Suitable with configuration caption |
+| `private-reference/projects/Radar/Architecture.png` | 636 × 964 | Causal residual Mamba tracker architecture | Copied losslessly to `public/image/research/mamba-radar-architecture.png` | Suitable and draft-supported |
+| `private-reference/projects/Radar/graph.png` | 806 × 696 | Single-target test MSE over time | Copied losslessly to `public/image/research/mamba-radar-single-target-mse.png` | Suitable and draft-supported |
+| `private-reference/projects/Radar/Results.png` | 806 × 696 | Acceleration error / time diagnostics | Copied losslessly to `public/image/research/mamba-radar-acceleration-diagnostics.png` | Suitable; clearly captioned as validation-only |
+| `private-reference/images/cmsf-net-trajectory.png` | 1294 × 1298 | Duplicate CMSF-Net trajectory visualization | Not copied separately; public optimized equivalent is already used | Suitable source duplicate |
+| `private-reference/original-assets/cmsf-net-trajectory.png` | 1294 × 1298 | Duplicate CMSF-Net trajectory visualization | Not copied separately; public optimized equivalent is already used | Suitable source duplicate |
+| `private-reference/original-assets/cmsf-net-architecture.png` | 1050 × 964 | Duplicate CMSF-Net architecture visualization | Not copied separately; public optimized equivalent is already used | Suitable source duplicate |
+| `private-reference/images/mamba-radar-benchmark.png` | 2179 × 1407 | Aggregate synthetic Radar benchmark graphic reporting −20.893 dB for Mamba, −15.260 dB KalmanNet, and −8.136 dB EKF | **Not used.** Its Mamba figure conflicts with the manuscript's frozen held-out result of −17.286 ± 0.020 dB; experiment conditions/version are not reconciled in available material | Keep private until provenance and evaluation conditions are confirmed |
+| `private-reference/unused-public-assets/profile_dp.jpg` | 413 × 413 | Formal portrait selected for About preview | Source copied to `public/image/profile-portrait.jpg` | Suitable secondary portrait |
+| `private-reference/unused-public-assets/image1.jpeg` | 899 × 1599 | Casual full-length outdoor portrait by a vehicle | Not used; image1 is a casual setting and not as suitable for the compact professional introduction | Personal portrait; not needed for this design |
+| `private-reference/unused-public-assets/image2.jpeg` | 1080 × 1410 | Casual portrait by a vehicle | Not used; image1 has the more balanced frame, and the formal portrait better fits the About section | Personal portrait; not needed for this design |
+| `private-reference/unused-public-assets/image3.jpeg` | 2878 × 3840 | Large casual portrait by a vehicle, similar scene to image2 | Not used; background and crop add no value over the selected portrait | Personal portrait; not needed for this design |
+| `private-reference/original-assets/Confident Portrait on a Warm Orange Gradient.png` | 1672 × 941 | Hero composition source | Not copied; existing optimized hero remains in use | Suitable hero source, private duplicate |
+| `private-reference/unused-public-assets/Rijul Raj V Portfolio Hero.png` | 1672 × 941 | Hero image source | Not copied; existing optimized hero remains in use | Suitable hero source, private duplicate |
+| `private-reference/Certifications/Certifications.pdf` | 5 pages | The five approved credentials, including credential IDs and issuer/contact details | Not published; credential titles, issuers, dates, and approved external links are used | Keep private because complete pages expose unnecessary personal/credential information |
+| `private-reference/Certifications/NIt_Certificate.jpeg` | 2544 × 3432 | NIT Calicut internship/project certificate | Not used or published; explicitly excluded by the brief | Private, unapproved for portfolio credential display |
+| `private-reference/Certifications/RIJULRAJ V_DSACS.pdf` | 1 page | DSACS certificate | Not used or published; internship/experience certificates excluded | Private, unapproved for portfolio credential display |
+| `private-reference/Research&Publication/Radar_Tracking_Paper_draft.pdf` | 7 pages | Radar manuscript draft | Read as source for method, scope, metrics, limitations, and future work; never copied to public assets | Private manuscript; do not publish |
+| `private-reference/Research&Publication/main (2).pdf` | 7 pages | CMSF-Net supporting research document | Audited as local reference; not copied to public assets | Private manuscript/reference; do not publish |
+| `private-reference/CV/Rijul_Raj_V_CV_Software_Engineer.pdf` | 2 pages | Software Engineer CV | Not published; no approved general-purpose résumé provided | Private; one-résumé rule preserved |
+| `private-reference/CV/Rijul_Raj_V_CV_Full_Stack.pdf` | 2 pages | Full-Stack CV | Not published | Private; no CV selector |
+| `private-reference/CV/Rijul_Raj_V_CV_AI_ML.pdf` | 2 pages | AI/ML CV | Not published | Private; no CV selector |
+| `private-reference/unused-public-assets/file.svg`, `next.svg`, `vercel.svg`, `globe.svg`, `window.svg` | SVG | Framework/deployment starter graphics | Not used; generic framework assets do not represent a project | Not relevant |
+
+## Research figure status
+
+The Radar case study intentionally stays within the draft's synthetic single-target protocol: 100-step range–bearing sequences, one target and one observation per step, with no clutter or missed detections. Multi-target association is described as future work only. The separate benchmark graphic's −20.893 dB figure is withheld because the available sources do not establish how its conditions differ from the draft's held-out test result.

@@ -4,8 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { MotionToggle } from "@/components/motion/motion-toggle";
 import { useAppDispatch, useAppSelector } from "@/hooks/redux";
 import { navigationItems } from "@/lib/navigation";
+import { profile } from "@/lib/profile";
 import { closeMobileNavigation, toggleMobileNavigation } from "@/store/slices/ui-slice";
 
 export function SiteHeader() {
@@ -35,8 +37,10 @@ export function SiteHeader() {
               </Link>
             </li>
           ))}
+          {profile.resumeUrl ? <li><a href={profile.resumeUrl} download>Download Résumé</a></li> : null}
         </ul>
         <div className="navigation-actions">
+          <MotionToggle />
           <ThemeToggle />
           <button
             className="mobile-menu-toggle"

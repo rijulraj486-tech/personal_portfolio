@@ -4,7 +4,10 @@
  */
 export const profile = {
   email: "rijulraj486@gmail.com",
-  linkedInUrl: "https://linkedin.com/in/rijul-raj",
-  // Set this to "/resume.pdf" after public/resume.pdf has been added.
-  resumeUrl: undefined,
+  linkedInUrl: "https://www.linkedin.com/in/rijul-raj/",
+  githubUrl: "https://github.com/rijulraj486-tech",
+  location: "Kerala, India",
+  name: "Rijul Raj V",
+  title: "Software Engineer & AI/ML Developer",
+  resumeUrl: null as string | null,
 } as const;

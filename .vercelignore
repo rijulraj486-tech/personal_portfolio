@@ -1,0 +1,4 @@
+private-reference/
+.sanity-backups/
+artifacts/visual-qa/
+.env*

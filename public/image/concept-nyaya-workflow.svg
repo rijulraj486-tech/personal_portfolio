@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" fill="none">
+  <rect width="1200" height="430" fill="#30251F"/>
+  <path d="M48 54H1152" stroke="#766459"/>
+  <text x="48" y="34" fill="#ECA58C" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">NYAYA-MITRA · DOCUMENT PIPELINE</text>
+  <text x="48" y="100" fill="#FFF7F0" font-family="Arial,sans-serif" font-size="29" font-weight="700">From multilingual files to a structured result</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="48" y="137" width="245" height="142" rx="4" fill="#45372F" stroke="#927968"/>
+    <text x="66" y="161" fill="#ECA58C" font-size="11" letter-spacing="1.5">01 · INPUT</text><text x="66" y="194" fill="#FFF7F0" font-size="20">PDF · DOCX</text><text x="66" y="220" fill="#FFF7F0" font-size="17">Scanned image</text><text x="66" y="255" fill="#CBBDB2" font-size="13">English · Hindi · Malayalam</text>
+    <path d="M293 208H328" stroke="#E58F71" stroke-width="2"/><path d="m320 202 9 6-9 6" stroke="#E58F71" stroke-width="2"/>
+    <rect x="334" y="137" width="245" height="142" rx="4" fill="#45372F" stroke="#927968"/>
+    <text x="352" y="161" fill="#ECA58C" font-size="11" letter-spacing="1.5">02 · EXTRACT</text><text x="352" y="194" fill="#FFF7F0" font-size="20">Text parsing</text><text x="352" y="220" fill="#FFF7F0" font-size="17">Tesseract OCR</text><text x="352" y="255" fill="#CBBDB2" font-size="13">Language handling</text>
+    <path d="M579 208H614" stroke="#E58F71" stroke-width="2"/><path d="m606 202 9 6-9 6" stroke="#E58F71" stroke-width="2"/>
+    <rect x="620" y="137" width="245" height="142" rx="4" fill="#54382E" stroke="#E58F71" stroke-width="2"/>
+    <text x="638" y="161" fill="#F2B09A" font-size="11" letter-spacing="1.5">03 · FEATURES</text><text x="638" y="194" fill="#FFF7F0" font-size="20">TF-IDF</text><text x="638" y="220" fill="#CBBDB2" font-size="16">Text features</text><text x="638" y="255" fill="#CBBDB2" font-size="14">scikit-learn</text>
+    <path d="M865 208H900" stroke="#E58F71" stroke-width="2"/><path d="m892 202 9 6-9 6" stroke="#E58F71" stroke-width="2"/>
+    <rect x="906" y="137" width="246" height="142" rx="4" fill="#45372F" stroke="#927968"/>
+    <text x="924" y="161" fill="#ECA58C" font-size="11" letter-spacing="1.5">04 · CLASSIFY</text><text x="924" y="194" fill="#FFF7F0" font-size="20">LinearSVC</text><text x="924" y="226" fill="#FFF7F0" font-size="15">Civil · Criminal · Corporate</text><text x="924" y="255" fill="#CBBDB2" font-size="13">FastAPI · structured response</text>
+    <path d="M1029 279V312H600" stroke="#E58F71" stroke-width="2"/><path d="m608 306-8 8-8-8" stroke="#E58F71" stroke-width="2"/>
+    <rect x="395" y="318" width="410" height="48" rx="4" fill="#3A302A" stroke="#766459"/><text x="445" y="348" fill="#FFF7F0" font-size="19">React interface · LegalTech MVP</text>
+    <text x="48" y="402" fill="#B5A79D" font-size="13">Conceptual system diagram · not a product screenshot</text>
+  </g>
+</svg>

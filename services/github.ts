@@ -1,7 +1,7 @@
 import { githubUsername } from "@/lib/github";
 import { isGitHubRepositoryList, type GitHubRepository } from "@/types/github";
 
-const repositoryLimit = 6;
+const curatedRepositories = ["residual-mamba-radar-tracking", "personal_portfolio", "portfolio-website"] as const;
 
 export async function getGitHubRepositories(): Promise<readonly GitHubRepository[]> {
   if (!githubUsername) {
@@ -11,7 +11,7 @@ export async function getGitHubRepositories(): Promise<readonly GitHubRepository
   const endpoint = new URL(
     `https://api.github.com/users/${encodeURIComponent(githubUsername)}/repos`,
   );
-  endpoint.searchParams.set("per_page", String(repositoryLimit));
+  endpoint.searchParams.set("per_page", "100");
   endpoint.searchParams.set("sort", "updated");
   endpoint.searchParams.set("direction", "desc");
   endpoint.searchParams.set("type", "owner");
@@ -32,5 +32,9 @@ export async function getGitHubRepositories(): Promise<readonly GitHubRepository
     throw new Error("GitHub returned an unexpected repository response.");
   }
 
-  return payload;
+  const byName = new Map(payload.map((repository) => [repository.name.toLowerCase(), repository]));
+  return curatedRepositories.flatMap((name) => {
+    const repository = byName.get(name.toLowerCase());
+    return repository ? [repository] : [];
+  });
 }

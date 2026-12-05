@@ -1,40 +1,7 @@
 import type { Experience } from "@/types/experience";
 
 export const experiences: readonly Experience[] = [
-  {
-    organization: "National Institute of Technology Calicut",
-    organizationDetail: "Research intern · Department of Electronics and Communication Engineering",
-    location: "Kozhikode, Kerala",
-    role: "Research Intern",
-    period: "Feb 2026 – Aug 2026",
-    responsibilities: [
-      "Designed CMSF-Net, a causal Mamba network for GPS, IMU, and wheel-odometry sensor fusion in vehicle localization.",
-      "Achieved 31.5% lower RMSE than a KalmanNet baseline on the NCLT benchmark through twelve-fold cross-validation.",
-      "Built a Mamba-based radar tracker in PyTorch and extended it to cluttered multi-target scenes with GNN data association.",
-    ],
-  },
-  {
-    organization: "DSACS",
-    organizationDetail: "Digital Solution and Consultancy Service, Mahatma Gandhi University",
-    location: "Kottayam, Kerala",
-    role: "Software / Web Development Intern",
-    period: "Jun 2025 – Present",
-    responsibilities: [
-      "Developed and deployed web modules for university digital platforms.",
-      "Contributed to a library management system and the DSACS website.",
-      "Supported backend integration and web application functionality.",
-      "Worked with modern web technologies and development workflows.",
-    ],
-  },
-  {
-    organization: "Riss Technologies",
-    organizationDetail: "Web application development",
-    location: "Kozhikode, Kerala",
-    role: "Web Development Intern",
-    period: "Nov 2023 – Mar 2024",
-    responsibilities: [
-      "Developed and maintained PHP-based web modules for client applications.",
-      "Coordinated frontend and backend integration for reliable application workflows.",
-    ],
-  },
+  { organization: "National Institute of Technology Calicut", organizationDetail: "Department of Electronics and Communication Engineering · Supervisor: Dr. Anup Aprem", location: "Kozhikode, Kerala", role: "Research Intern", period: "February 2026 – August 2026", responsibilities: ["Conducted applied research in sensor fusion, vehicle localization, and radar tracking.", "Designed and evaluated deep state-space models against established reference methods.", "First author of research accepted and presented at SDF 2026."], projectLinks: [{ label: "CMSF-Net localization research", href: "/projects/cmsf-net" }, { label: "Mamba radar tracking", href: "/projects/mamba-radar-tracking" }] },
+  { organization: "Digital Solutions and Consultancy Services (DSACS), Mahatma Gandhi University", organizationDetail: "Part of a two-member development team", location: "Kottayam, Kerala", role: "Developer (Student Intern)", period: "May 13, 2025 – Present", responsibilities: ["Contributing to database-driven institutional applications and the DSACS website.", "Working across PHP, MySQL, responsive interfaces, and external data and email integrations.", "Participating in requirements gathering, pair programming, secure coding, and stakeholder demonstrations."], projectLinks: [{ label: "University Library application", href: "/projects/university-library" }, { label: "Academic research website", href: "/projects/academic-wordpress-website" }] },
+  { organization: "Riss Technologies", organizationDetail: "Web application development", location: "Kozhikode, Kerala", role: "Web Development Intern", period: "November 2023 – March 2024", responsibilities: ["Developed and maintained PHP-based web modules for client applications.", "Contributed to frontend and backend integration."] },
 ];

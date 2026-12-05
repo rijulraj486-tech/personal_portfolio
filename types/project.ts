@@ -1,19 +1,43 @@
-export const projectCategories = ["Web", "AI/ML", "Research", "WordPress"] as const;
+export const projectCategories = ["AI & Machine Learning", "Research", "Full Stack", "Software Applications"] as const;
 export type ProjectCategory = (typeof projectCategories)[number];
+
 export type Project = {
   id: string;
   slug: string;
   title: string;
+  shortTitle?: string;
   shortDescription: string;
   description: string;
   categories: readonly ProjectCategory[];
   technologies: readonly string[];
   highlights: readonly string[];
+  cardHighlight?: string;
   featured: boolean;
   githubUrl?: string;
   liveUrl?: string;
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   imageAlt?: string;
   imageCaption?: string;
+  architectureImage?: {
+    src: string;
+    alt: string;
+    caption: string;
+    width: number;
+    height: number;
+  };
+  caseStudyImages?: readonly { src: string; alt: string; caption: string; width: number; height: number }[];
   context?: string;
+  role?: string;
+  date?: string;
+  status?: string;
+  supervisor?: string;
+  contribution?: readonly string[];
+  results?: readonly { label: string; value: string; percent: number }[];
+  resultCaption?: string;
+  metrics?: readonly string[];
+  architecture?: readonly string[];
+  seoTitle?: string;
+  seoDescription?: string;
 };

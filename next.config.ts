@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
+    formats: ["image/webp"],
+    qualities: [75, 95],
+    minimumCacheTTL: 31_536_000,
+  },
 };
 
 export default nextConfig;
