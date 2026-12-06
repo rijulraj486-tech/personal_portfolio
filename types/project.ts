@@ -11,6 +11,8 @@ export type Project = {
   categories: readonly ProjectCategory[];
   technologies: readonly string[];
   highlights: readonly string[];
+  objectives?: readonly string[];
+  limitations?: readonly string[];
   cardHighlight?: string;
   featured: boolean;
   githubUrl?: string;
@@ -20,6 +22,8 @@ export type Project = {
   imageHeight?: number;
   imageAlt?: string;
   imageCaption?: string;
+  coverFit?: "cover" | "contain";
+  coverPosition?: string;
   architectureImage?: {
     src: string;
     alt: string;
@@ -27,7 +31,8 @@ export type Project = {
     width: number;
     height: number;
   };
-  caseStudyImages?: readonly { src: string; alt: string; caption: string; width: number; height: number }[];
+  caseStudyImages?: readonly { src: string; alt: string; caption: string; width: number; height: number; fit?: "cover" | "contain" }[];
+  implementation?: string;
   context?: string;
   role?: string;
   date?: string;

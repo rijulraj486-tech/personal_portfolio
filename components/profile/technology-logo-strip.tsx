@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
+import { useMemo } from 'react';
 import type { LogoItem } from '@/components/react-bits/LogoLoop';
 import { useReveal } from '@/components/motion/use-reveal';
 import { useMotionEnabled, usePrefersReducedMotion } from '@/components/motion/motion-preferences';
@@ -24,7 +25,10 @@ const logos: LogoItem[] = [
 ];
 
 export function TechnologyLogoStrip({ featuredLogos }: { featuredLogos?: readonly { name: string; src: string }[] }) {
-  const activeLogos: LogoItem[] = featuredLogos?.length ? featuredLogos.map((logo) => ({ src: logo.src, alt: logo.name, title: logo.name })) : logos;
+  const activeLogos = useMemo<LogoItem[]>(
+    () => featuredLogos?.length ? featuredLogos.map((logo) => ({ src: logo.src, alt: logo.name, title: logo.name })) : logos,
+    [featuredLogos]
+  );
   const motionEnabled = useMotionEnabled();
   const reducedMotion = usePrefersReducedMotion();
   const { ref, visible } = useReveal<HTMLDivElement>();

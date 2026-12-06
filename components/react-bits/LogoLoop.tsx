@@ -2,6 +2,7 @@
 
 import React, { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './LogoLoop.css';
+import { calculateLoopLayout, sameLoopLayout, type LoopLayout } from './logo-loop-layout';
 
 /* eslint @next/next/no-img-element: ["off"] -- upstream marquee renders local SVG logos with native dimensions. */
 
@@ -74,11 +75,6 @@ interface LoopConfig {
   scaleOnHover: boolean;
   labels: string;
   links: boolean;
-}
-
-interface LoopLayout {
-  copies: number;
-  primary: number;
 }
 
 interface LoopItem {
@@ -257,7 +253,7 @@ const createEngine = (
   root: HTMLDivElement,
   track: HTMLDivElement,
   config: React.MutableRefObject<LoopConfig>,
-  setLayout: (layout: LoopLayout) => void
+  setLayout: React.Dispatch<React.SetStateAction<LoopLayout>>
 ) => {
   const query = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   const st: EngineState = {
@@ -443,17 +439,17 @@ const createEngine = (
       }
       pad = reach - hc / 2;
     }
-    const extra = cfg.links ? 2 : 0;
-    geo.lead = (Math.max(0, Math.ceil((-geo.uMin - L / 2) / P)) + extra) * P;
-    const copies = Math.max(2, Math.ceil((geo.uMax + L / 2 + geo.lead) / P) + 2 + (extra ? 1 : 0));
-    const primary = Math.min(copies - 1, Math.floor((geo.lead + L / 2) / P));
+    const nextLayout = calculateLoopLayout(geo.uMin, geo.uMax, L, P, cfg.links);
+    geo.lead = nextLayout.lead;
+    const { copies, primary } = nextLayout;
     st.geo = geo;
     root.style.setProperty('--logoloop-pad', `${Math.ceil(pad)}px`);
     root.style.perspective = geo.tilted ? `${geo.persp}px` : '';
     track.style.transformOrigin = geo.tilted ? (cfg.vertical ? `50% ${L / 2}px` : `${L / 2}px 50%`) : '';
-    if (copies !== st.layout.copies || primary !== st.layout.primary) {
-      st.layout = { copies, primary };
-      setLayout(st.layout);
+    const measuredLayout = { copies, primary };
+    if (!sameLoopLayout(measuredLayout, st.layout)) {
+      st.layout = measuredLayout;
+      setLayout(previous => (sameLoopLayout(previous, measuredLayout) ? previous : measuredLayout));
     }
   };
 
@@ -486,13 +482,14 @@ const createEngine = (
       it.center = ((cfg.vertical ? r.top + r.height / 2 : r.left + r.width / 2) - origin) / k;
       it.size = (cfg.vertical ? r.height : r.width) / k;
       it.cross = (cfg.vertical ? r.width : r.height) / k;
-      crossMax = Math.max(crossMax, it.cross);
-      sizeMax = Math.max(sizeMax, it.size);
+      if (it.copy === 0) {
+        crossMax = Math.max(crossMax, it.cross);
+        sizeMax = Math.max(sizeMax, it.size);
+      }
       if (it.tip && it.copy === 0) tipMax = Math.max(tipMax, it.tip.offsetWidth);
     }
-    const a = lists[0].getBoundingClientRect();
-    const b = lists[1] ? lists[1].getBoundingClientRect() : null;
-    st.period = (b ? (cfg.vertical ? b.top - a.top : b.left - a.left) : cfg.vertical ? a.height : a.width) / k;
+    const original = lists[0].getBoundingClientRect();
+    st.period = (cfg.vertical ? original.height : original.width) / k;
     const cs = getComputedStyle(root);
     st.box = [root.offsetWidth, root.offsetHeight];
     st.length = cfg.vertical
@@ -997,8 +994,10 @@ const createEngine = (
   query?.addEventListener?.('change', onMotion);
 
   let resizeObserver: ResizeObserver | null = null;
+  let measureRaf = 0;
   const observed = new Set<Element>();
   const refresh = () => {
+    if (st.destroyed) return;
     collect();
     measure();
     if (resizeObserver) {
@@ -1018,9 +1017,14 @@ const createEngine = (
 
   if (typeof ResizeObserver !== 'undefined') {
     resizeObserver = new ResizeObserver(() => {
-      measure();
-      if (st.geo && st.period > 0) render(performance.now());
-      wake();
+      if (st.destroyed || measureRaf) return;
+      measureRaf = requestAnimationFrame(() => {
+        measureRaf = 0;
+        if (st.destroyed) return;
+        measure();
+        if (st.geo && st.period > 0) render(performance.now());
+        wake();
+      });
     });
   } else {
     window.addEventListener('resize', refresh);
@@ -1047,6 +1051,7 @@ const createEngine = (
   const destroy = () => {
     st.destroyed = true;
     if (st.raf) cancelAnimationFrame(st.raf);
+    if (measureRaf) cancelAnimationFrame(measureRaf);
     root.removeEventListener('pointerenter', onEnter);
     root.removeEventListener('pointerleave', onLeave);
     root.removeEventListener('pointerdown', onDown);
@@ -1103,7 +1108,7 @@ export const LogoLoop = memo<LogoLoopProps>(
     const rootRef = useRef<HTMLDivElement>(null);
     const trackRef = useRef<HTMLDivElement>(null);
     const engineRef = useRef<ReturnType<typeof createEngine> | null>(null);
-    const [{ copies, primary }, setLayout] = useState<LoopLayout>({ copies: 3, primary: 1 });
+    const [{ copies, primary }, setLayout] = useState<LoopLayout>({ copies: 2, primary: 0 });
     const [introPending] = useState(intro);
 
     const vertical = direction === 'up' || direction === 'down';

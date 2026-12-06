@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
 
     revalidateTag("sanity:portfolio", { expire: 0 });
     revalidateTag(`sanity:${body._type}`, { expire: 0 });
-    for (const path of ["/", "/about", "/projects", "/experience", "/contact", "/sitemap.xml"]) revalidatePath(path);
+    for (const path of ["/", "/about", "/projects", "/research", "/experience", "/contact", "/sitemap.xml"]) revalidatePath(path);
     if (body._type === "project") {
       for (const slug of [body.slug, body.beforeSlug].filter((value): value is string => Boolean(value && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)))) {
         revalidatePath(`/projects/${slug}`);

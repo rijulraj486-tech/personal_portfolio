@@ -10,9 +10,10 @@ type EnlargableFigureProps = Readonly<{
   width: number;
   height: number;
   className: string;
+  fit?: "cover" | "contain";
 }>;
 
-export function EnlargableFigure({ src, alt, caption, width, height, className }: EnlargableFigureProps) {
+export function EnlargableFigure({ src, alt, caption, width, height, className, fit = "contain" }: EnlargableFigureProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const restoreFocus = () => requestAnimationFrame(() => triggerRef.current?.focus());
@@ -21,7 +22,7 @@ export function EnlargableFigure({ src, alt, caption, width, height, className }
     restoreFocus();
   };
 
-  return <figure className={className}>
+  return <figure className={className} data-image-fit={fit}>
     <button className="figure-preview-trigger" ref={triggerRef} type="button" aria-label={`Enlarge figure: ${caption}`} onClick={() => dialogRef.current?.showModal()}>
       <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 800px" />
       <span>Enlarge figure</span>

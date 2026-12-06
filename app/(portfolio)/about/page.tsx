@@ -1,13 +1,58 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { AboutHero } from "@/components/about/about-hero";
 import { AboutEducationSection, CertificationSection } from "@/components/profile/professional-sections";
-import { ExperienceTimeline } from "@/components/profile/experience-timeline";
-import { ResearchSection } from "@/components/profile/research-section";
 import { SkillsSection } from "@/components/profile/skills-section";
-import { getCertifications, getEducation, getExperience, getPublicProfile, getResearch, getSkills } from "@/sanity/lib/content";
+import { getCertifications, getEducation, getPublicProfile, getSkills } from "@/sanity/lib/content";
 
-export const metadata: Metadata = { title: "About", description: "M.Sc. Computer Science graduate with research experience at NIT Calicut and work across software engineering, applied AI, and full-stack development.", alternates: { canonical: "/about" } };
+export const metadata: Metadata = {
+  title: "About",
+  description: "Academic background, software engineering experience, applied AI research, technical interests, education, and professional certifications.",
+  alternates: { canonical: "/about" },
+  openGraph: { title: "About | Rijul Raj V", description: "Academic background, engineering experience, technical interests, education, and certifications." },
+};
+
+const verifiedNarrative = "After undergraduate and postgraduate study in Computer Science, I have applied that foundation across research and software development. As a Research Intern at NIT Calicut, I worked on sensor fusion, vehicle localization, and radar tracking. At DSACS at Mahatma Gandhi University, I have contributed to institutional applications; at Riss Technologies, I developed PHP web modules. These roles span state estimation, database-driven applications, and web systems.";
 
 export default async function AboutPage() {
-  const [skills, experiences, researchProjects, certifications, education, profile] = await Promise.all([getSkills(), getExperience(), getResearch(), getCertifications(), getEducation(), getPublicProfile()]);
-  return <div className="profile-page"><section className="page-intro about-page-intro" aria-labelledby="about-heading"><p className="eyebrow">About {profile.name}</p><h1 id="about-heading">{profile.aboutTitle}</h1><p>{profile.aboutBiography}</p>{profile.additionalContent ? <p>{profile.additionalContent}</p> : null}</section><SkillsSection groups={skills} /><ExperienceTimeline items={experiences} /><ResearchSection projects={researchProjects} /><CertificationSection items={certifications} /><AboutEducationSection items={education} /></div>;
+  const [skills, certifications, education, profile] = await Promise.all([getSkills(), getCertifications(), getEducation(), getPublicProfile()]);
+  const interests = profile.interests.length ? profile.interests : profile.domains;
+
+  return <>
+    <AboutHero content={profile.aboutBanner} />
+    <div className="profile-page about-page-content" id="about-details" tabIndex={-1}>
+      <section className="about-narrative-section" aria-labelledby="about-details-heading">
+        <p className="eyebrow">Professional and academic journey</p>
+        <h2 id="about-details-heading">From computer science foundations to applied research and software.</h2>
+        <p>{profile.professionalNarrative || verifiedNarrative}</p>
+        {profile.additionalContent ? <p>{profile.additionalContent}</p> : null}
+      </section>
+
+      {interests.length ? <section className="about-interests-section" aria-labelledby="about-interests-heading">
+        <div>
+          <p className="eyebrow">Engineering approach</p>
+          <h2 id="about-interests-heading">Technical interests</h2>
+          {profile.aboutIntroduction ? <p>{profile.aboutIntroduction}</p> : null}
+        </div>
+        <ul className="about-interest-list">{interests.map((interest) => <li key={interest}>{interest}</li>)}</ul>
+      </section> : null}
+
+      <SkillsSection groups={skills} />
+      <AboutEducationSection items={education} />
+      <CertificationSection items={certifications} />
+
+      <section className="about-links-section" aria-labelledby="about-links-heading">
+        <div>
+          <p className="eyebrow">Continue the conversation</p>
+          <h2 id="about-links-heading">Connect or explore the work.</h2>
+        </div>
+        <div className="about-links-actions">
+          {profile.linkedInUrl ? <a className="button button-secondary" href={profile.linkedInUrl} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a> : null}
+          {profile.githubUrl ? <a className="button button-secondary" href={profile.githubUrl} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a> : null}
+          {profile.resumeUrl ? <a className="button button-secondary" href="/resume.pdf" download>Download résumé <span aria-hidden="true">↓</span></a> : null}
+          <Link className="button button-primary" href="/contact">Contact me <span aria-hidden="true">→</span></Link>
+        </div>
+      </section>
+    </div>
+  </>;
 }

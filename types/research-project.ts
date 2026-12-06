@@ -1,7 +1,24 @@
 export type ResearchProject = {
   title: string;
+  shortTitle?: string;
+  authors?: string;
+  organization?: string;
+  venue?: string;
+  publicationStatus?: string;
+  presentationStatus?: string;
+  date?: string;
+  abstract?: string;
+  methodology?: string;
+  evaluationContext?: string;
+  metrics?: readonly string[];
+  figures?: readonly { src: string; alt?: string; caption?: string; width?: number; height?: number; fit?: "cover" | "contain" }[];
+  doi?: string;
+  publicationUrl?: string;
+  githubUrl?: string;
+  relatedProjectSlug?: string;
   description: string;
   topics: readonly string[];
   url?: string;
   status?: string;
+  limitations?: readonly string[];
 };

@@ -24,8 +24,8 @@ export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
           const imageWidth = project.imageWidth ?? (project.slug === "cmsf-net" ? 1294 : project.slug === "mamba-radar-tracking" ? 806 : 1200);
           const imageHeight = project.imageHeight ?? (project.slug === "cmsf-net" ? 1298 : project.slug === "mamba-radar-tracking" ? 696 : 430);
           return <SpotlightCard as="article" reveal revealDelay={index * motionTokens.staggerMs} spotlightColor={motionTokens.spotlightColor} intensity={motionTokens.spotlightIntensity} spotlightSize={250} borderGlow={0.36} flare={false} grain={0} theme="light" className={`research-feature${isResearch ? " is-research" : ""}`} key={project.slug}>
-            <Link className="research-feature-media" href={`/projects/${project.slug}`}>
-              <Image src={image} alt={project.imageAlt ?? `${project.title} conceptual workflow diagram`} width={imageWidth} height={imageHeight} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 38vw" quality={95} />
+            <Link className="research-feature-media" data-cover-fit={project.coverFit ?? (isResearch ? "contain" : "cover")} href={`/projects/${project.slug}`}>
+              <Image src={image} alt={project.imageAlt ?? `${project.title} conceptual workflow diagram`} width={imageWidth} height={imageHeight} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 38vw" quality={95} style={project.coverPosition ? { objectPosition: project.coverPosition } : undefined} />
               {isResearch ? <span className="visual-caption">{project.slug === "cmsf-net" ? "NCLT trajectory evaluation" : "Single-target radar tracking · MSE over time"}</span> : null}
             </Link>
             <div className="research-feature-copy">

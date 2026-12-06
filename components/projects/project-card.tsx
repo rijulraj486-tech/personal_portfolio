@@ -13,7 +13,7 @@ export function ProjectCard({ project, showStatus = false, reveal = false, revea
   return (
     <SpotlightCard as="article" className="project-card" data-project={project.slug} reveal={reveal} revealDelay={revealDelay} spotlightColor={motionTokens.spotlightColor} intensity={motionTokens.spotlightIntensity} spotlightSize={250} borderGlow={0.3} flare={false} grain={0} theme="light">
       {project.image ? (
-        <figure className="project-visual has-image">
+        <figure className="project-visual has-image" data-cover-fit={project.coverFit ?? "cover"}>
           <Image
             className="project-visual-image"
             src={project.image}
@@ -21,6 +21,7 @@ export function ProjectCard({ project, showStatus = false, reveal = false, revea
             fill
             sizes="(max-width: 700px) 100vw, (max-width: 900px) 50vw, 58vw"
             quality={95}
+            style={project.coverPosition ? { objectPosition: project.coverPosition } : undefined}
           />
           {project.imageCaption ? <figcaption className="sr-only">{project.imageCaption}</figcaption> : null}
         </figure>
